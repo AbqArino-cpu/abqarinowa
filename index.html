@@ -7,7 +7,63 @@
     <title>عبقرينوا✨🙂 | قناة التقنية</title>
 
     <meta name="description"
-          content="عبقرينوا قناة تقنية تقدم شروحات الموبايل والكمبيوتر والتطبيقات والإنترنت بطريقة سهلة.">
+          content="عبقرينوا قناة تقنية تقدم شروحات الموبايل والكمبيوتر والتطبيقات والإنترنت بطريقة سهلة. شاهد كل فيديوهات القناة هنا مباشرة.">
+
+    <link rel="canonical" href="https://abqarino-cpu.github.io/abqarinowa/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="عبقرينوا✨🙂">
+    <meta property="og:locale" content="ar_EG">
+    <meta property="og:url" content="https://abqarino-cpu.github.io/abqarinowa/">
+    <meta property="og:title" content="عبقرينوا✨🙂 | قناة التقنية">
+    <meta property="og:description"
+          content="شروحات موبايل وكمبيوتر وتطبيقات وحيل إنترنت بطريقة سهلة. كل فيديوهات القناة في مكان واحد.">
+    <meta property="og:image" content="https://abqarino-cpu.github.io/abqarinowa/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="عبقرينوا | قناة التقنية">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="عبقرينوا✨🙂 | قناة التقنية">
+    <meta name="twitter:description"
+          content="شروحات موبايل وكمبيوتر وتطبيقات وحيل إنترنت بطريقة سهلة. كل فيديوهات القناة في مكان واحد.">
+    <meta name="twitter:image" content="https://abqarino-cpu.github.io/abqarinowa/og-image.jpg">
+
+    <meta name="theme-color" content="#07152f">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+    <link rel="dns-prefetch" href="https://i.ytimg.com">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://abqarino-cpu.github.io/abqarinowa/#website",
+                "url": "https://abqarino-cpu.github.io/abqarinowa/",
+                "name": "عبقرينوا✨🙂",
+                "inLanguage": "ar",
+                "description": "شروحات موبايل وكمبيوتر وتطبيقات وحيل إنترنت بطريقة سهلة."
+            },
+            {
+                "@type": "Person",
+                "@id": "https://abqarino-cpu.github.io/abqarinowa/#person",
+                "name": "عبقرينوا",
+                "alternateName": "Abqarino",
+                "url": "https://youtube.com/@abdo_alnajjar11",
+                "sameAs": [
+                    "https://youtube.com/@abdo_alnajjar11",
+                    "https://www.tiktok.com/@_a_b_d_o_1__"
+                ]
+            }
+        ]
+    }
+    </script>
 
     <style>
         :root {
@@ -193,6 +249,10 @@
 
         section {
             padding: 85px 6%;
+        }
+
+        section[id] {
+            scroll-margin-top: 80px;
         }
 
         .title {
@@ -398,6 +458,178 @@
             background: #020617;
         }
 
+        /* ===== إضافات: إحصاءات القناة وأحدث فيديو وزرار المشاركة ===== */
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 26px;
+        }
+
+        .hero-stat {
+            min-width: 92px;
+            padding: 10px 18px;
+            border: 1px solid #ffffff33;
+            border-radius: 30px;
+            background: #ffffff12;
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+        .hero-stat b {
+            display: block;
+            margin-bottom: 2px;
+            color: #ffffff;
+            font-size: 20px;
+        }
+
+        .featured {
+            background: var(--bg);
+            padding-bottom: 20px;
+        }
+
+        .featured-box {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            background: var(--white);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .featured-thumb {
+            position: relative;
+            display: block;
+            background: #0f172a;
+        }
+
+        .featured-thumb img {
+            width: 100%;
+            height: 100%;
+            min-height: 240px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .featured-play {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 26px;
+            background: #00000024;
+            transition: background .25s;
+        }
+
+        .featured-thumb:hover .featured-play {
+            background: #00000045;
+        }
+
+        .featured-play i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            background: var(--primary);
+            font-style: normal;
+            text-indent: 4px;
+        }
+
+        .featured-body {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .featured-label {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .featured-body h3 {
+            color: var(--dark-blue);
+            font-size: 21px;
+            line-height: 1.7;
+        }
+
+        .featured-body .video-date {
+            margin: 0;
+        }
+
+        .video-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .share-button {
+            display: inline-block;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: transparent;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .share-button:hover {
+            border-color: #25d366;
+            color: #128c3e;
+        }
+
+        .more-wrap {
+            max-width: 1100px;
+            margin: 28px auto 0;
+            text-align: center;
+        }
+
+        .more-btn {
+            padding: 12px 30px;
+            border: 0;
+            border-radius: 9px;
+            background: var(--blue);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .more-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        .whatsapp-button {
+            display: inline-block;
+            padding: 13px 23px;
+            border-radius: 9px;
+            background: #25d366;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .25s;
+        }
+
+        .whatsapp-button:hover {
+            background: #1eb457;
+            transform: translateY(-3px);
+        }
+
         body.dark {
             --bg: #0f172a;
             --white: #1e293b;
@@ -422,6 +654,19 @@
         body.dark .menu-btn {
             background: #334155;
             color: white;
+        }
+
+        body.dark .featured,
+        body.dark .featured-box {
+            background: #111827;
+        }
+
+        body.dark .featured-body h3 {
+            color: var(--text);
+        }
+
+        body.dark .share-button:hover {
+            color: #4ade80;
         }
 
         @media (max-width: 800px) {
@@ -464,6 +709,23 @@
             .videos-container {
                 grid-template-columns: 1fr;
             }
+
+            .featured-box {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-thumb img {
+                min-height: 0;
+                height: auto;
+            }
+
+            .featured-body {
+                padding: 22px;
+            }
+
+            .featured-body h3 {
+                font-size: 18px;
+            }
         }
 
         @media (max-width: 500px) {
@@ -481,6 +743,11 @@
 
             .video-tools {
                 flex-direction: column;
+            }
+
+            .hero-stat {
+                min-width: 84px;
+                padding: 8px 14px;
             }
         }
     </style>
@@ -537,6 +804,23 @@
                         مشاهدة الفيديوهات
                     </a>
                 </div>
+
+                <div class="hero-stats" id="heroStats" hidden>
+                    <div class="hero-stat">
+                        <b id="subCount">—</b>
+                        مشترك
+                    </div>
+
+                    <div class="hero-stat">
+                        <b id="viewCount">—</b>
+                        مشاهدة
+                    </div>
+
+                    <div class="hero-stat">
+                        <b id="videoCount">—</b>
+                        فيديو
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -559,6 +843,18 @@
             <div class="stat">
                 <span class="stat-icon">🎥</span>
                 <strong>فيديوهات مفيدة</strong>
+            </div>
+        </section>
+
+        <section class="featured" id="featured">
+            <h2 class="title">أحدث فيديو</h2>
+
+            <p class="section-description">
+                كل جديد على القناة بيظهر هنا لوحده، أول ما ترفعه على يوتيوب.
+            </p>
+
+            <div class="featured-box" id="featuredBox">
+                <p class="loading">جاري تحميل أحدث فيديو...</p>
             </div>
         </section>
 
@@ -601,7 +897,7 @@
         </section>
 
         <section class="videos" id="videos">
-            <h2 class="title">أحدث فيديوهات القناة</h2>
+            <h2 class="title">فيديوهات القناة</h2>
 
             <p class="section-description">
                 ابحث عن الفيديو الذي تريده أو استخدم التصنيفات للوصول إليه بسرعة.
@@ -627,6 +923,12 @@
             <div class="videos-container" id="videosContainer">
                 <p class="loading">جاري تحميل الفيديوهات...</p>
             </div>
+
+            <div class="more-wrap" id="moreWrap" hidden>
+                <button class="more-btn" id="moreBtn" type="button" onclick="loadMore()">
+                    شاهد المزيد
+                </button>
+            </div>
         </section>
 
         <section class="contact" id="contact">
@@ -634,12 +936,28 @@
 
             <p>اشترك في القناة وفعل الجرس ليصلك كل جديد.</p>
 
-            <a class="youtube-button"
-               href="https://youtube.com/@abdo_alnajjar11?sub_confirmation=1"
-               target="_blank"
-               rel="noopener noreferrer">
-                🔔 اشترك الآن
-            </a>
+            <div class="buttons">
+                <a class="youtube-button"
+                   href="https://youtube.com/@abdo_alnajjar11?sub_confirmation=1"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    🔔 اشترك الآن
+                </a>
+
+                <a class="outline-button"
+                   href="https://www.tiktok.com/@_a_b_d_o_1__"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    🎵 تيك توك
+                </a>
+
+                <a class="whatsapp-button"
+                   href="https://whatsapp.com/channel/0029VbE0s3jJuyAGaLjxpz11"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    💬 قناة الواتساب
+                </a>
+            </div>
         </section>
     </main>
 
@@ -648,13 +966,13 @@
     </footer>
 
     <script>
-        const CHANNEL_ID = "UCiBtQO7lmTP-RcJ3hW_Iocw";
+        const DATA_URL = "data/channel.json";
+        const CHANNEL_URL = "https://youtube.com/@abdo_alnajjar11";
+        const PAGE_SIZE = 12;
 
-        /*
-         * ضع هنا مفتاح API جديدًا، وليس المفتاح القديم.
-         * يفضل استخدام خادم خلفي بدل وضع المفتاح في الواجهة.
-         */
-        const API_KEY = "AIzaSyB4wIzsbDvVV0W5Y4MzKHrhnZt8nJ9QZzA";
+        let allVideos = [];
+        let visibleVideos = [];
+        let shownCount = 0;
 
         function toggleMenu() {
             document.getElementById("links").classList.toggle("active");
@@ -693,172 +1011,348 @@
             }
         }
 
+        function formatNumber(value) {
+            if (value === null || value === undefined || isNaN(value)) {
+                return "—";
+            }
+
+            return Number(value).toLocaleString("en-US");
+        }
+
         function formatDate(dateString) {
-            return new Date(dateString).toLocaleDateString("ar-EG", {
+            if (!dateString) {
+                return "";
+            }
+
+            const date = new Date(dateString);
+
+            if (isNaN(date.getTime())) {
+                return "";
+            }
+
+            return "تاريخ النشر: " + date.toLocaleDateString("ar-EG", {
                 year: "numeric",
                 month: "long",
                 day: "numeric"
             });
         }
 
-        async function loadVideos() {
-            const container =
-                document.getElementById("videosContainer");
+        function thumbnail(videoId, large) {
+            return "https://i.ytimg.com/vi/" + videoId +
+                (large ? "/hq720.jpg" : "/mqdefault.jpg");
+        }
 
-            if (
-                !API_KEY ||
-                API_KEY === "AIzaSyAMqCQ80SgcyUjUo3cj82rfrznyWHpvmj8"
-            ) {
-                container.innerHTML = `
-                    <p class="loading">
-                        أضف مفتاح YouTube API لعرض فيديوهات القناة.
-                    </p>
-                `;
+        function thumbnailFallback(videoId) {
+            return "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg";
+        }
+
+        function watchLink(videoId) {
+            return "https://www.youtube.com/watch?v=" + videoId;
+        }
+
+        function shareLink(video) {
+            const text = video.title + "\n" + watchLink(video.id);
+
+            return "https://wa.me/?text=" + encodeURIComponent(text);
+        }
+
+        function createShareButton(video) {
+            const share = document.createElement("a");
+
+            share.className = "share-button";
+            share.href = shareLink(video);
+            share.target = "_blank";
+            share.rel = "noopener noreferrer";
+            share.textContent = "مشاركة";
+            share.title = "شارك الفيديو على واتساب";
+
+            return share;
+        }
+
+        function renderCounters(channel) {
+            const stats = document.getElementById("heroStats");
+
+            if (!channel) {
                 return;
             }
 
-            const url =
-                "https://www.googleapis.com/youtube/v3/search" +
-                "?part=snippet" +
-                "&channelId=" + encodeURIComponent(CHANNEL_ID) +
-                "&maxResults=12" +
-                "&order=date" +
-                "&type=video" +
-                "&key=" + encodeURIComponent(API_KEY);
+            const subscribers = channel.subscribers;
+            const views = channel.views;
+            const videoCount = channel.videoCount;
 
-            try {
-                const response = await fetch(url);
-                const data = await response.json();
+            if (subscribers === undefined && views === undefined) {
+                return;
+            }
 
-                if (!response.ok || data.error) {
-                    throw new Error("YouTube API error");
-                }
+            document.getElementById("subCount").textContent =
+                formatNumber(subscribers);
 
-                if (!data.items || data.items.length === 0) {
-                    container.innerHTML = `
-                        <p class="loading">
-                            لا توجد فيديوهات متاحة حاليًا.
-                        </p>
-                    `;
-                    return;
-                }
+            document.getElementById("viewCount").textContent =
+                formatNumber(views);
 
-                container.innerHTML = "";
+            document.getElementById("videoCount").textContent =
+                formatNumber(videoCount);
 
-                data.items.forEach(video => {
-                    const id = video.id.videoId;
-                    const title = video.snippet.title;
-                    const image =
-                        video.snippet.thumbnails.high.url;
-                    const date =
-                        formatDate(video.snippet.publishedAt);
+            stats.hidden = false;
+        }
 
-                    const card = document.createElement("article");
-                    card.className = "video-card";
-                    card.dataset.title = title.toLowerCase();
+        function renderFeatured(video) {
+            const box = document.getElementById("featuredBox");
 
-                    const img = document.createElement("img");
-                    img.src = image;
-                    img.alt = title;
-                    img.loading = "lazy";
+            if (!video) {
+                box.innerHTML =
+                    '<p class="loading">لا يوجد فيديو لعرضه حاليًا.</p>';
+                return;
+            }
 
-                    const info = document.createElement("div");
-                    info.className = "video-info";
+            box.innerHTML = "";
 
-                    const heading = document.createElement("h3");
-                    heading.textContent = title;
+            const thumbLink = document.createElement("a");
+            thumbLink.className = "featured-thumb";
+            thumbLink.href = watchLink(video.id);
+            thumbLink.target = "_blank";
+            thumbLink.rel = "noopener noreferrer";
 
-                    const dateElement = document.createElement("span");
-                    dateElement.className = "video-date";
-                    dateElement.textContent = "تاريخ النشر: " + date;
+            const image = document.createElement("img");
+            image.src = thumbnail(video.id, true);
+            image.alt = video.title;
+            image.width = 1280;
+            image.height = 720;
+            image.fetchPriority = "high";
+            image.onerror = function () {
+                image.onerror = null;
+                image.src = thumbnailFallback(video.id);
+            };
 
-                    const link = document.createElement("a");
-                    link.className = "watch";
-                    link.href =
-                        "https://www.youtube.com/watch?v=" + id;
-                    link.target = "_blank";
-                    link.rel = "noopener noreferrer";
-                    link.textContent = "مشاهدة الفيديو";
+            const play = document.createElement("span");
+            play.className = "featured-play";
+            play.innerHTML = "<i>▶</i>";
 
-                    info.appendChild(heading);
-                    info.appendChild(dateElement);
-                    info.appendChild(link);
+            thumbLink.appendChild(image);
+            thumbLink.appendChild(play);
 
-                    card.appendChild(img);
-                    card.appendChild(info);
+            const body = document.createElement("div");
+            body.className = "featured-body";
 
-                    container.appendChild(card);
-                });
+            const label = document.createElement("span");
+            label.className = "featured-label";
+            label.textContent = "🎬 جديد على القناة";
 
-            } catch (error) {
-                container.innerHTML = `
-                    <p class="loading">
-                        حدث خطأ أثناء تحميل الفيديوهات.
-                        تأكد من مفتاح API وإعداداته.
-                    </p>
-                `;
+            const heading = document.createElement("h3");
+            heading.textContent = video.title;
+
+            body.appendChild(label);
+            body.appendChild(heading);
+
+            const dateText = formatDate(video.published);
+
+            if (dateText) {
+                const date = document.createElement("span");
+                date.className = "video-date";
+                date.textContent = dateText;
+                body.appendChild(date);
+            }
+
+            const actions = document.createElement("div");
+            actions.className = "video-actions";
+
+            const watch = document.createElement("a");
+            watch.className = "watch";
+            watch.href = watchLink(video.id);
+            watch.target = "_blank";
+            watch.rel = "noopener noreferrer";
+            watch.textContent = "مشاهدة الفيديو";
+
+            actions.appendChild(watch);
+            actions.appendChild(createShareButton(video));
+            body.appendChild(actions);
+
+            box.appendChild(thumbLink);
+            box.appendChild(body);
+        }
+
+        function createVideoCard(video) {
+            const card = document.createElement("article");
+            card.className = "video-card";
+            card.dataset.title = (video.title || "").toLowerCase();
+
+            const imageLink = document.createElement("a");
+            imageLink.href = watchLink(video.id);
+            imageLink.target = "_blank";
+            imageLink.rel = "noopener noreferrer";
+
+            const image = document.createElement("img");
+            image.src = thumbnail(video.id, false);
+            image.alt = video.title;
+            image.width = 320;
+            image.height = 180;
+            image.loading = "lazy";
+            image.decoding = "async";
+
+            imageLink.appendChild(image);
+
+            const info = document.createElement("div");
+            info.className = "video-info";
+
+            const heading = document.createElement("h3");
+            heading.textContent = video.title;
+
+            info.appendChild(heading);
+
+            const dateText = formatDate(video.published);
+
+            if (dateText) {
+                const date = document.createElement("span");
+                date.className = "video-date";
+                date.textContent = dateText;
+                info.appendChild(date);
+            }
+
+            const actions = document.createElement("div");
+            actions.className = "video-actions";
+
+            const watch = document.createElement("a");
+            watch.className = "watch";
+            watch.href = watchLink(video.id);
+            watch.target = "_blank";
+            watch.rel = "noopener noreferrer";
+            watch.textContent = "مشاهدة الفيديو";
+
+            actions.appendChild(watch);
+            actions.appendChild(createShareButton(video));
+            info.appendChild(actions);
+
+            card.appendChild(imageLink);
+            card.appendChild(info);
+
+            return card;
+        }
+
+        function renderGrid() {
+            const container =
+                document.getElementById("videosContainer");
+
+            const moreWrap = document.getElementById("moreWrap");
+            const moreBtn = document.getElementById("moreBtn");
+
+            container.innerHTML = "";
+
+            if (!visibleVideos.length) {
+                const empty = document.createElement("p");
+                empty.className = "loading";
+                empty.textContent = allVideos.length
+                    ? "لا توجد فيديوهات مطابقة للبحث."
+                    : "لا توجد فيديوهات متاحة حاليًا.";
+
+                container.appendChild(empty);
+                moreWrap.hidden = true;
+                return;
+            }
+
+            const slice = visibleVideos.slice(0, shownCount);
+
+            slice.forEach(video => {
+                container.appendChild(createVideoCard(video));
+            });
+
+            const remaining = visibleVideos.length - slice.length;
+
+            if (remaining > 0) {
+                moreBtn.textContent =
+                    "شاهد المزيد (" + remaining + ")";
+                moreWrap.hidden = false;
+            } else {
+                moreWrap.hidden = true;
             }
         }
 
+        function loadMore() {
+            shownCount = Math.min(
+                shownCount + PAGE_SIZE,
+                visibleVideos.length
+            );
+
+            renderGrid();
+        }
+
         function filterVideos() {
-            const search =
-                document.getElementById("videoSearch")
+            const search = document
+                .getElementById("videoSearch")
                 .value
                 .toLowerCase()
                 .trim();
 
-            const category =
-                document.getElementById("videoCategory")
+            const category = document
+                .getElementById("videoCategory")
                 .value
                 .toLowerCase();
 
-            const cards =
-                document.querySelectorAll(".video-card");
+            visibleVideos = allVideos.filter(video => {
+                const title = (video.title || "").toLowerCase();
 
-            let visibleCount = 0;
+                const matchesSearch =
+                    !search || title.includes(search);
 
-            cards.forEach(card => {
-                const title = card.dataset.title || "";
-
-                const matchesSearch = title.includes(search);
                 const matchesCategory =
                     category === "all" ||
                     title.includes(category);
 
-                const visible =
-                    matchesSearch && matchesCategory;
-
-                card.style.display = visible ? "" : "none";
-
-                if (visible) {
-                    visibleCount++;
-                }
+                return matchesSearch && matchesCategory;
             });
 
-            let emptyMessage =
-                document.getElementById("emptySearch");
+            shownCount = Math.min(PAGE_SIZE, visibleVideos.length);
 
-            if (!visibleCount && cards.length) {
-                if (!emptyMessage) {
-                    emptyMessage =
-                        document.createElement("p");
+            renderGrid();
+        }
 
-                    emptyMessage.id = "emptySearch";
-                    emptyMessage.className = "loading";
-                    emptyMessage.textContent =
-                        "لا توجد فيديوهات مطابقة للبحث.";
+        function showError() {
+            document.getElementById("videosContainer").innerHTML =
+                '<p class="loading">تعذر تحميل الفيديوهات الآن. ' +
+                'تقدر تشوفها على ' +
+                '<a href="' + CHANNEL_URL + '" target="_blank" ' +
+                'rel="noopener noreferrer">قناة اليوتيوب</a>.</p>';
 
-                    document
-                        .getElementById("videosContainer")
-                        .appendChild(emptyMessage);
+            document.getElementById("featuredBox").innerHTML =
+                '<p class="loading">تعذر تحميل أحدث فيديو الآن.</p>';
+
+            document.getElementById("moreWrap").hidden = true;
+        }
+
+        async function loadChannel() {
+            try {
+                const response = await fetch(
+                    DATA_URL + "?t=" + Date.now(),
+                    { cache: "no-store" }
+                );
+
+                if (!response.ok) {
+                    throw new Error("HTTP " + response.status);
                 }
-            } else if (emptyMessage) {
-                emptyMessage.remove();
+
+                const data = await response.json();
+
+                allVideos = (data.videos || []).filter(
+                    video => video && video.id && video.title
+                );
+
+                if (!allVideos.length) {
+                    throw new Error("empty");
+                }
+
+                renderCounters(data.channel);
+                renderFeatured(allVideos[0]);
+
+                visibleVideos = allVideos;
+                shownCount = Math.min(PAGE_SIZE, allVideos.length);
+
+                renderGrid();
+            } catch (error) {
+                showError();
             }
         }
 
         loadTheme();
-        loadVideos();
+        loadChannel();
     </script>
 
 </body>

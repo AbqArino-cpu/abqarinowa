@@ -1,0 +1,36 @@
+name: تحديث بيانات القناة
+
+on:
+  schedule:
+    # كل 6 ساعات (توقيت UTC)
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-channel
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: قراءة فيد يوتيوب وتحديث البيانات
+        run: python3 scripts/update_channel.py
+
+      - name: حفظ التغييرات
+        run: |
+          if git diff --quiet -- data/channel.json; then
+            echo "مفيش تغيير، مفيش حاجة تتحفظ."
+            exit 0
+          fi
+          git config user.name "abqarino-site-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/channel.json
+          git commit -m "تحديث بيانات القناة تلقائيًا"
+          git push
