@@ -5,6 +5,11 @@ on:
     # كل 6 ساعات (توقيت UTC)
     - cron: "17 */6 * * *"
   workflow_dispatch:
+  push:
+    # أي تعديل في السكربت أو ملف الـ workflow بيشغّله مرة للتجربة
+    paths:
+      - "scripts/update_channel.py"
+      - ".github/workflows/update-channel.yml"
 
 permissions:
   contents: write
