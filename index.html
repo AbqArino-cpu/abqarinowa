@@ -618,6 +618,13 @@
 
         
 
+        .last-updated {
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 10px;
+        }
+
         body.dark {
             --bg: #0f172a;
             --white: #1e293b;
@@ -1063,7 +1070,7 @@
             return share;
         }
 
-        function renderCounters(channel) {
+        function renderCounters(channel, updatedIso) {
             const stats = document.getElementById("heroStats");
 
             if (!channel) {
@@ -1088,6 +1095,27 @@
                 formatNumber(videoCount);
 
             stats.hidden = false;
+
+            let note = document.getElementById("lastUpdated");
+
+            if (!note) {
+                note = document.createElement("p");
+                note.id = "lastUpdated";
+                note.className = "last-updated";
+                stats.parentNode.insertBefore(note, stats.nextSibling);
+            }
+
+            if (updatedIso) {
+                const when = new Date(updatedIso);
+
+                note.textContent = "آخر تحديث: " +
+                    when.toLocaleString("ar-EG", {
+                        day: "numeric",
+                        month: "long",
+                        hour: "2-digit",
+                        minute: "2-digit"
+                    });
+            }
         }
 
         function renderFeatured(video) {
@@ -1333,7 +1361,7 @@
                     throw new Error("empty");
                 }
 
-                renderCounters(data.channel);
+                renderCounters(data.channel, data.updated);
                 renderFeatured(allVideos[0]);
 
                 visibleVideos = allVideos;
@@ -1345,8 +1373,51 @@
             }
         }
 
+        async function refreshChannel() {
+            try {
+                const response = await fetch(
+                    DATA_URL + "?t=" + Date.now(),
+                    { cache: "no-store" }
+                );
+
+                if (!response.ok) {
+                    return;
+                }
+
+                const data = await response.json();
+                const fresh = (data.videos || []).filter(
+                    video => video && video.id && video.title
+                );
+
+                if (!fresh.length) {
+                    return;
+                }
+
+                renderCounters(data.channel, data.updated);
+
+                const currentTop = allVideos[0] ? allVideos[0].id : "";
+
+                if (fresh[0].id !== currentTop) {
+                    const keep = shownCount;
+
+                    allVideos = fresh;
+                    visibleVideos = allVideos;
+                    shownCount = Math.min(
+                        Math.max(keep, PAGE_SIZE),
+                        allVideos.length
+                    );
+
+                    renderFeatured(allVideos[0]);
+                    renderGrid();
+                }
+            } catch (error) {
+                /* keep what is already on screen */
+            }
+        }
+
         loadTheme();
         loadChannel();
+        setInterval(refreshChannel, 300000);
     </script>
 
 </body>
