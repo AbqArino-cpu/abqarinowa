@@ -72,6 +72,54 @@
     }
     </script>
 
+    <script>
+        /* بنجهز الصفحة قبل أول رسم: حركات، وشاشة الافتتاح */
+        (function () {
+            var html = document.documentElement;
+            var reduce = false;
+            var canMove = false;
+            var introSeen = false;
+
+            html.classList.add("js");
+
+            try {
+                reduce = !!(window.matchMedia &&
+                    window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+            } catch (error) {
+                reduce = false;
+            }
+
+            canMove = !reduce &&
+                "IntersectionObserver" in window &&
+                !!(window.CSS && CSS.supports && CSS.supports("translate", "0 1px"));
+
+            if (canMove) {
+                html.classList.add("motion-ok");
+            }
+
+            try {
+                introSeen = sessionStorage.getItem("introSeen") === "1";
+            } catch (error) {
+                introSeen = false;
+            }
+
+            if (!reduce && !introSeen && !/^#video=/.test(location.hash || "")) {
+                html.classList.add("intro-on", "intro-lock");
+
+                try {
+                    sessionStorage.setItem("introSeen", "1");
+                } catch (error) {
+                    /* التخزين مقفول */
+                }
+
+                /* شبكة أمان: لو حصل أي خلل الشاشة تفتح لوحدها */
+                setTimeout(function () {
+                    html.classList.remove("intro-on", "intro-lock");
+                }, 1600);
+            }
+        })();
+    </script>
+
     <style>
         :root {
             --primary: #e60023;
@@ -987,10 +1035,313 @@
                 padding: 8px 14px;
             }
         }
+
+        /* ===== طبقة الإبهار: لون من صورة الفيديو + حركات ناعمة + سكلتون ===== */
+
+        @property --primary {
+            syntax: "<color>";
+            inherits: true;
+            initial-value: #e60023;
+        }
+
+        @property --primary-dark {
+            syntax: "<color>";
+            inherits: true;
+            initial-value: #b8001c;
+        }
+
+        :root {
+            --accent-glow: #2563eb55;
+            --accent-soft: #eef2ff;
+            --accent-on-dark: #ff8fa3;
+            --accent-text: #e60023;
+            --primary-ink: #ffffff;
+        }
+
+        html {
+            transition: --primary .7s ease, --primary-dark .7s ease;
+        }
+
+        /* لون الفيديو بيدخل خفيف في هالة الهيرو */
+        .hero {
+            background:
+                radial-gradient(circle at 78% 12%, var(--accent-glow), transparent 46%),
+                linear-gradient(135deg, #07152fec, #2563ebdd),
+                radial-gradient(circle at top left, #60a5fa, transparent 40%);
+        }
+
+        .title::after {
+            content: "";
+            display: block;
+            width: 54px;
+            height: 4px;
+            margin: 12px auto 0;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--primary), #ffd000);
+            opacity: .9;
+        }
+
+        body:not(.dark) .views-pill {
+            background: var(--accent-soft);
+            color: var(--primary-dark);
+        }
+
+        .logo,
+        .card h3,
+        .featured-label,
+        .links a:hover,
+        .video-title-link:hover {
+            color: var(--accent-text);
+        }
+
+        .youtube-button,
+        .watch,
+        .badge-new {
+            color: var(--primary-ink);
+        }
+
+        .featured-play i {
+            color: var(--primary-ink);
+        }
+
+        body.dark .logo,
+        body.dark .card h3,
+        body.dark .featured-label,
+        body.dark .video-title-link:hover,
+        body.dark .links a:hover {
+            color: var(--accent-on-dark);
+        }
+
+        /* ===== شاشة الافتتاح ===== */
+
+        .intro {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 42%, #0e2450 0%, #07152f 52%, #02060f 100%);
+            color: #ffffff;
+            touch-action: none;
+        }
+
+        html.intro-on .intro {
+            display: flex;
+            animation: intro-out .42s ease .95s forwards;
+        }
+
+        html.intro-lock,
+        html.intro-lock body {
+            overflow: hidden;
+        }
+
+        .intro::before {
+            content: "";
+            position: absolute;
+            width: 150vmax;
+            height: 150vmax;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 62%);
+            animation: intro-bloom 1.4s ease-out both;
+        }
+
+        .intro-name {
+            position: relative;
+            font-size: clamp(30px, 7.6vw, 56px);
+            font-weight: bold;
+            color: #ffffff;
+            animation: intro-name .72s cubic-bezier(.16, .8, .24, 1) both;
+        }
+
+        .intro-name span {
+            color: #ffd000;
+        }
+
+        .intro-line {
+            position: relative;
+            width: min(220px, 58vw);
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, transparent, #ffd000, transparent);
+            animation: intro-line .8s ease .12s both;
+        }
+
+        .intro-tag {
+            position: relative;
+            margin: 0;
+            color: #cbd5e1;
+            font-size: 13px;
+            animation: intro-tag .6s ease .28s both;
+        }
+
+        @keyframes intro-bloom {
+            from { transform: scale(.35); opacity: 0; }
+            to { transform: scale(1); opacity: .9; }
+        }
+
+        @keyframes intro-name {
+            from { opacity: 0; transform: translateY(14px) scale(.94); }
+            to { opacity: 1; transform: none; }
+        }
+
+        @keyframes intro-line {
+            from { opacity: 0; transform: scaleX(0); }
+            to { opacity: 1; transform: scaleX(1); }
+        }
+
+        @keyframes intro-tag {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes intro-out {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        /* ===== حركات التمرير والميل ===== */
+
+        html.motion-ok [data-reveal] {
+            opacity: 0;
+            translate: 0 22px;
+            transition: opacity .55s ease, translate .6s cubic-bezier(.16, .8, .24, 1);
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+
+        html.motion-ok [data-reveal].in {
+            opacity: 1;
+            translate: 0 0;
+        }
+
+        html.motion-ok .tilt {
+            transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+            transition: transform .45s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        html.motion-ok .tilt.is-tilting {
+            transition: transform .1s linear;
+        }
+
+        html.motion-ok .video-card.tilt:hover,
+        html.motion-ok .card.tilt:hover {
+            transform: perspective(900px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+            box-shadow: 0 16px 34px #00000024;
+        }
+
+        /* ===== سكلتون التحميل ===== */
+
+        .sk {
+            position: relative;
+            overflow: hidden;
+            background: #e6edf7;
+            border-radius: 12px;
+        }
+
+        .sk::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, #ffffff00, #ffffffb0, #ffffff00);
+            transform: translateX(-100%);
+            animation: sk-sweep 1.5s ease-in-out infinite;
+        }
+
+        body.dark .sk {
+            background: #22304a;
+        }
+
+        body.dark .sk::after {
+            background: linear-gradient(90deg, #ffffff00, #ffffff14, #ffffff00);
+        }
+
+        @keyframes sk-sweep {
+            to { transform: translateX(100%); }
+        }
+
+        .sk-thumb {
+            min-height: 260px;
+            border-radius: 0;
+        }
+
+        .sk-line {
+            display: block;
+            height: 14px;
+            border-radius: 8px;
+        }
+
+        .sk-line.tall {
+            height: 22px;
+        }
+
+        .sk-line.btn {
+            height: 38px;
+            border-radius: 9px;
+        }
+
+        .sk-card .sk-thumb {
+            height: 190px;
+            min-height: 0;
+            border-radius: 0;
+        }
+
+        .sk-card .video-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .sk-card .video-info .sk-line {
+            margin: 0;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        @media (max-width: 800px) {
+            .sk-thumb {
+                min-height: 190px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+            }
+
+            html {
+                transition: none;
+            }
+
+            .sk::after {
+                animation: none;
+            }
+        }
     </style>
 </head>
 
 <body>
+
+    <div class="intro" id="intro" aria-hidden="true">
+        <div class="intro-name">عبقرينوا<span>✨🙂</span></div>
+        <div class="intro-line"></div>
+        <p class="intro-tag">شروحات تقنية بسيطة</p>
+    </div>
 
     <header>
         <nav>
@@ -1240,6 +1591,534 @@
         let allVideos = [];
         let visibleVideos = [];
         let shownCount = 0;
+
+        /* ===== طبقة الإبهار ===== */
+
+        const ACCENT_FALLBACK = "#e60023";
+
+        const motionOK = document.documentElement.classList.contains("motion-ok");
+
+        const tiltOK = motionOK && !!(window.matchMedia &&
+            window.matchMedia("(pointer: fine)").matches);
+
+        const accentCache = {};
+        const tiltBound = new WeakSet();
+
+        let accentToken = 0;
+        let revealObserver = null;
+
+        function hexToRgb(hex) {
+            let value = String(hex || "").replace("#", "");
+
+            if (value.length === 3) {
+                value = value[0] + value[0] + value[1] + value[1] +
+                    value[2] + value[2];
+            }
+
+            const number = parseInt(value, 16);
+
+            if (isNaN(number) || value.length !== 6) {
+                return { r: 230, g: 0, b: 35 };
+            }
+
+            return {
+                r: (number >> 16) & 255,
+                g: (number >> 8) & 255,
+                b: number & 255
+            };
+        }
+
+        function rgbToHex(r, g, b) {
+            function part(value) {
+                const text = Math.max(0, Math.min(255, Math.round(value)))
+                    .toString(16);
+
+                return text.length === 1 ? "0" + text : text;
+            }
+
+            return "#" + part(r) + part(g) + part(b);
+        }
+
+        function hexToRgba(hex, alpha) {
+            const rgb = hexToRgb(hex);
+
+            return "rgba(" + rgb.r + ", " + rgb.g + ", " + rgb.b + ", " +
+                alpha + ")";
+        }
+
+        function mixColor(hex, target, amount) {
+            const from = hexToRgb(hex);
+            const to = hexToRgb(target);
+
+            return rgbToHex(
+                from.r + (to.r - from.r) * amount,
+                from.g + (to.g - from.g) * amount,
+                from.b + (to.b - from.b) * amount
+            );
+        }
+
+        function luminance(hex) {
+            const rgb = hexToRgb(hex);
+            const channels = [rgb.r, rgb.g, rgb.b].map(function (value) {
+                const channel = value / 255;
+
+                return channel <= 0.03928
+                    ? channel / 12.92
+                    : Math.pow((channel + 0.055) / 1.055, 2.4);
+            });
+
+            return 0.2126 * channels[0] + 0.7152 * channels[1] +
+                0.0722 * channels[2];
+        }
+
+        function contrastWith(hex, other) {
+            const first = luminance(hex);
+            const second = luminance(other);
+
+            return (Math.max(first, second) + 0.05) /
+                (Math.min(first, second) + 0.05);
+        }
+
+        function rgbToHsl(hex) {
+            const rgb = hexToRgb(hex);
+            const r = rgb.r / 255;
+            const g = rgb.g / 255;
+            const b = rgb.b / 255;
+            const max = Math.max(r, g, b);
+            const min = Math.min(r, g, b);
+            const light = (max + min) / 2;
+            let hue = 0;
+            let saturation = 0;
+
+            if (max !== min) {
+                const delta = max - min;
+
+                saturation = light > 0.5
+                    ? delta / (2 - max - min)
+                    : delta / (max + min);
+
+                if (max === r) {
+                    hue = (g - b) / delta + (g < b ? 6 : 0);
+                } else if (max === g) {
+                    hue = (b - r) / delta + 2;
+                } else {
+                    hue = (r - g) / delta + 4;
+                }
+
+                hue /= 6;
+            }
+
+            return { h: hue, s: saturation, l: light };
+        }
+
+        function hslToHex(hue, saturation, light) {
+            function channel(p, q, t) {
+                let value = t;
+
+                if (value < 0) {
+                    value += 1;
+                }
+
+                if (value > 1) {
+                    value -= 1;
+                }
+
+                if (value < 1 / 6) {
+                    return p + (q - p) * 6 * value;
+                }
+
+                if (value < 1 / 2) {
+                    return q;
+                }
+
+                if (value < 2 / 3) {
+                    return p + (q - p) * (2 / 3 - value) * 6;
+                }
+
+                return p;
+            }
+
+            if (saturation === 0) {
+                return rgbToHex(light * 255, light * 255, light * 255);
+            }
+
+            const q = light < 0.5
+                ? light * (1 + saturation)
+                : light + saturation - light * saturation;
+
+            const p = 2 * light - q;
+
+            return rgbToHex(
+                channel(p, q, hue + 1 / 3) * 255,
+                channel(p, q, hue) * 255,
+                channel(p, q, hue - 1 / 3) * 255
+            );
+        }
+
+        function bestInk(hex) {
+            return contrastWith(hex, "#ffffff") >= contrastWith(hex, "#07152f")
+                ? "#ffffff"
+                : "#07152f";
+        }
+
+        function darkenUntil(hex, target, against, towards) {
+            let result = hex;
+            let steps = 0;
+
+            while (contrastWith(result, against) < target && steps < 16) {
+                result = mixColor(result, towards || "#07152f", 0.1);
+                steps += 1;
+            }
+
+            return result;
+        }
+
+        /* بنطلع لون واضح من الصورة، ونظبطه يبان عليه النص */
+        function vividAccent(hex) {
+            const hsl = rgbToHsl(hex);
+
+            /* لو الصورة ملهاش لون واضح نرجع للون القناة */
+            if (hsl.s < 0.08) {
+                return vividAccent(ACCENT_FALLBACK);
+            }
+
+            const saturation = Math.min(0.92, Math.max(0.55, hsl.s * 1.6));
+            let light = hsl.l;
+
+            if (light < 0.34) {
+                light = 0.44;
+            } else if (light > 0.66) {
+                light = 0.52;
+            }
+
+            let color = hslToHex(hsl.h, saturation, light);
+            let steps = 0;
+
+            while (steps < 10 &&
+                Math.max(contrastWith(color, "#ffffff"),
+                    contrastWith(color, "#07152f")) < 4.5) {
+
+                const againstWhite = contrastWith(color, "#ffffff");
+                const againstNavy = contrastWith(color, "#07152f");
+
+                light += againstNavy < againstWhite ? 0.03 : -0.03;
+                color = hslToHex(
+                    hsl.h,
+                    saturation,
+                    Math.max(0.06, Math.min(0.94, light))
+                );
+                steps += 1;
+            }
+
+            return color;
+        }
+
+        function applyAccent(hex) {
+            const base = /^#[0-9a-f]{6}$/i.test(hex || "")
+                ? hex
+                : ACCENT_FALLBACK;
+
+            const accent = vividAccent(base);
+            const root = document.documentElement;
+
+            root.style.setProperty("--primary", accent);
+            root.style.setProperty(
+                "--primary-dark",
+                mixColor(accent, "#07152f", 0.18)
+            );
+            root.style.setProperty("--primary-ink", bestInk(accent));
+            root.style.setProperty(
+                "--accent-text",
+                darkenUntil(accent, 4.5, "#ffffff")
+            );
+            root.style.setProperty(
+                "--accent-on-dark",
+                darkenUntil(accent, 4.5, "#1e293b", "#ffffff")
+            );
+            root.style.setProperty("--accent-glow", hexToRgba(accent, 0.42));
+            root.style.setProperty("--accent-soft", hexToRgba(accent, 0.14));
+        }
+
+        /* بنقرا لون الصورة من غير ما نعطل الصفحة، ولو مقدرناش نرجع للون الأساسي */
+        function accentForVideo(videoId) {
+            const token = accentToken + 1;
+
+            accentToken = token;
+
+            function finish(hex) {
+                if (token !== accentToken) {
+                    return;
+                }
+
+                applyAccent(hex);
+            }
+
+            if (!videoId || typeof Image === "undefined") {
+                finish("");
+                return;
+            }
+
+            if (accentCache[videoId] !== undefined) {
+                finish(accentCache[videoId]);
+                return;
+            }
+
+            const image = new Image();
+            let settled = false;
+            const timer = setTimeout(function () {
+                if (!settled) {
+                    settled = true;
+                    finish("");
+                }
+            }, 4000);
+
+            image.crossOrigin = "anonymous";
+
+            image.onload = function () {
+                if (settled) {
+                    return;
+                }
+
+                settled = true;
+                clearTimeout(timer);
+
+                try {
+                    const canvas = document.createElement("canvas");
+
+                    canvas.width = 48;
+                    canvas.height = 27;
+
+                    const context = canvas.getContext("2d");
+
+                    context.drawImage(image, 0, 0, 48, 27);
+
+                    const hex = pickAccent(
+                        context.getImageData(0, 0, 48, 27).data
+                    );
+
+                    accentCache[videoId] = hex;
+                    finish(hex);
+                } catch (error) {
+                    accentCache[videoId] = "";
+                    finish("");
+                }
+            };
+
+            image.onerror = function () {
+                if (settled) {
+                    return;
+                }
+
+                settled = true;
+                clearTimeout(timer);
+                accentCache[videoId] = "";
+                finish("");
+            };
+
+            image.src = "https://i.ytimg.com/vi/" +
+                encodeURIComponent(videoId) + "/mqdefault.jpg?accent=1";
+        }
+
+        function observeReveal(element) {
+            if (!motionOK || !element) {
+                return;
+            }
+
+            element.setAttribute("data-reveal", "");
+
+            if (revealObserver) {
+                revealObserver.observe(element);
+            }
+        }
+
+        function enableTilt(element, max) {
+            if (!tiltOK || !element || tiltBound.has(element)) {
+                return;
+            }
+
+            tiltBound.add(element);
+            element.classList.add("tilt");
+
+            const limit = max || 5;
+            let frame = 0;
+            let pending = null;
+
+            element.addEventListener("pointermove", function (event) {
+                pending = event;
+
+                if (frame) {
+                    return;
+                }
+
+                frame = requestAnimationFrame(function () {
+                    frame = 0;
+
+                    if (!pending) {
+                        return;
+                    }
+
+                    const rect = element.getBoundingClientRect();
+
+                    if (!rect.width || !rect.height) {
+                        return;
+                    }
+
+                    const x = (pending.clientX - rect.left) / rect.width - 0.5;
+                    const y = (pending.clientY - rect.top) / rect.height - 0.5;
+
+                    element.style.setProperty(
+                        "--ry",
+                        (x * limit).toFixed(2) + "deg"
+                    );
+                    element.style.setProperty(
+                        "--rx",
+                        (-y * limit).toFixed(2) + "deg"
+                    );
+                    element.classList.add("is-tilting");
+                });
+            });
+
+            element.addEventListener("pointerleave", function () {
+                element.classList.remove("is-tilting");
+                element.style.setProperty("--rx", "0deg");
+                element.style.setProperty("--ry", "0deg");
+            });
+        }
+
+        function initReveal() {
+            if (!motionOK || !("IntersectionObserver" in window)) {
+                return;
+            }
+
+            revealObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) {
+                        return;
+                    }
+
+                    entry.target.classList.add("in");
+                    revealObserver.unobserve(entry.target);
+                });
+            }, { rootMargin: "0px 0px -6% 0px", threshold: 0.05 });
+
+            document.querySelectorAll(
+                ".stats .stat, section .title, section .section-description, " +
+                ".about p, .contact p, .contact .buttons, .cards .card, " +
+                ".video-tools, #moreWrap"
+            ).forEach(function (element, index) {
+                element.setAttribute("data-reveal", "");
+                element.style.setProperty(
+                    "--reveal-delay",
+                    (index % 3) * 70 + "ms"
+                );
+                revealObserver.observe(element);
+            });
+
+            /* لو حصل أي خلل، أي حاجة في الشاشة تبان لوحدها */
+            setTimeout(function () {
+                document.querySelectorAll("[data-reveal]:not(.in)")
+                    .forEach(function (element) {
+                        if (element.getBoundingClientRect().top <
+                            window.innerHeight) {
+                            element.classList.add("in");
+                        }
+                    });
+            }, 2500);
+        }
+
+        function renderSkeletons() {
+            const featured = document.getElementById("featuredBox");
+
+            if (featured && !featured.querySelector(".sk")) {
+                featured.setAttribute("aria-busy", "true");
+                featured.innerHTML =
+                    '<div class="sk sk-thumb" aria-hidden="true"></div>' +
+                    '<div class="featured-body" aria-hidden="true">' +
+                    '<span class="sk sk-line" style="width:42%"></span>' +
+                    '<span class="sk sk-line tall" style="width:88%"></span>' +
+                    '<span class="sk sk-line" style="width:62%"></span>' +
+                    '<span class="sk sk-line btn" style="width:150px"></span>' +
+                    "</div>" +
+                    '<span class="sr-only">جاري تحميل أحدث فيديو</span>';
+            }
+
+            const grid = document.getElementById("videosContainer");
+
+            if (grid && !grid.querySelector(".sk")) {
+                let markup = "";
+
+                grid.setAttribute("aria-busy", "true");
+
+                for (let index = 0; index < 6; index += 1) {
+                    markup +=
+                        '<article class="video-card sk-card" aria-hidden="true">' +
+                        '<div class="sk sk-thumb"></div>' +
+                        '<div class="video-info">' +
+                        '<span class="sk sk-line" style="width:92%"></span>' +
+                        '<span class="sk sk-line" style="width:70%"></span>' +
+                        '<span class="sk sk-line btn" style="width:120px"></span>' +
+                        "</div></article>";
+                }
+
+                grid.innerHTML = markup +
+                    '<span class="sr-only">جاري تحميل الفيديوهات</span>';
+            }
+        }
+
+        function initIntro() {
+            const intro = document.getElementById("intro");
+            const html = document.documentElement;
+
+            if (!intro) {
+                html.classList.remove("intro-on", "intro-lock");
+                return;
+            }
+
+            if (!html.classList.contains("intro-on")) {
+                if (intro.parentNode) {
+                    intro.parentNode.removeChild(intro);
+                }
+
+                return;
+            }
+
+            let closed = false;
+
+            function closeIntro() {
+                if (closed) {
+                    return;
+                }
+
+                closed = true;
+                html.classList.remove("intro-on", "intro-lock");
+
+                try {
+                    sessionStorage.setItem("introSeen", "1");
+                } catch (error) {
+                    /* التخزين مقفول */
+                }
+
+                if (intro.parentNode) {
+                    intro.parentNode.removeChild(intro);
+                }
+            }
+
+            setTimeout(closeIntro, 1450);
+            intro.addEventListener("click", closeIntro);
+            intro.addEventListener("touchstart", closeIntro, { passive: true });
+            document.addEventListener("keydown", closeIntro, { once: true });
+        }
+
+        function initSparkle() {
+            renderSkeletons();
+            initReveal();
+
+            document.querySelectorAll(".cards .card").forEach(function (card) {
+                enableTilt(card, 4);
+            });
+
+            enableTilt(document.getElementById("featuredBox"), 2.2);
+        }
 
         function toggleMenu() {
             document.getElementById("links").classList.toggle("active");
@@ -1596,6 +2475,8 @@
             player.classList.add("open");
             document.body.classList.add("no-scroll");
 
+            accentForVideo(videoId);
+
             markSeenIfLatest(videoId);
 
             if (updateHash && location.hash !== "#video=" + videoId) {
@@ -1614,6 +2495,8 @@
             document.getElementById("playerFrame").innerHTML = "";
             document.body.classList.remove("no-scroll");
             document.title = DEFAULT_TITLE;
+
+            accentForVideo(allVideos[0] ? allVideos[0].id : "");
 
             if ((location.hash || "").indexOf("#video=") === 0) {
                 history.replaceState(null, "", PAGE_URL);
@@ -1861,12 +2744,18 @@
 
             box.appendChild(thumbLink);
             box.appendChild(body);
+
+            box.removeAttribute("aria-busy");
+            accentForVideo(video.id);
         }
 
         function createVideoCard(video, withBadge) {
             const card = document.createElement("article");
             card.className = "video-card";
             card.dataset.title = (video.title || "").toLowerCase();
+
+            observeReveal(card);
+            enableTilt(card, 4);
 
             const imageLink = document.createElement("a");
             imageLink.href = watchLink(video.id);
@@ -1961,6 +2850,8 @@
             const moreBtn = document.getElementById("moreBtn");
 
             container.innerHTML = "";
+
+            container.removeAttribute("aria-busy");
 
             if (!visibleVideos.length) {
                 const empty = document.createElement("p");
@@ -2148,6 +3039,8 @@
 
         loadTheme();
         registerServiceWorker();
+        initSparkle();
+        initIntro();
         loadChannel();
         setInterval(refreshChannel, 120000);
 
