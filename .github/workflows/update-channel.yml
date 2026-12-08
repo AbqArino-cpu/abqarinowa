@@ -3,7 +3,7 @@ name: تحديث بيانات القناة
 on:
   schedule:
     # كل 15 دقيقة (توقيت UTC)
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
   push:
     # أي تعديل في السكربت أو ملف الـ workflow بيشغّله مرة للتجربة
