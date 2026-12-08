@@ -1773,6 +1773,78 @@
             return result;
         }
 
+        /* بنختار أكتر لون واضح في الصورة */
+        function pickAccent(pixels) {
+            const buckets = {};
+            let best = null;
+
+            for (let index = 0; index < pixels.length; index += 4) {
+                if (pixels[index + 3] < 200) {
+                    continue;
+                }
+
+                const red = pixels[index] / 255;
+                const green = pixels[index + 1] / 255;
+                const blue = pixels[index + 2] / 255;
+                const max = Math.max(red, green, blue);
+                const min = Math.min(red, green, blue);
+                const light = (max + min) / 2;
+                const delta = max - min;
+
+                if (light > 0.86 || light < 0.14 || delta < 0.14) {
+                    continue;
+                }
+
+                const saturation = delta / (1 - Math.abs(2 * light - 1));
+                let hue = 0;
+
+                if (delta > 0) {
+                    if (max === red) {
+                        hue = 60 * (((green - blue) / delta) % 6);
+                    } else if (max === green) {
+                        hue = 60 * ((blue - red) / delta + 2);
+                    } else {
+                        hue = 60 * ((red - green) / delta + 4);
+                    }
+                }
+
+                if (hue < 0) {
+                    hue += 360;
+                }
+
+                const key = Math.floor(hue / 15);
+                const weight = saturation * (1 - Math.abs(light - 0.5));
+
+                if (!buckets[key]) {
+                    buckets[key] = { weight: 0, sum: 0, r: 0, g: 0, b: 0 };
+                }
+
+                const bucket = buckets[key];
+
+                bucket.weight += weight;
+                bucket.sum += weight;
+                bucket.r += pixels[index] * weight;
+                bucket.g += pixels[index + 1] * weight;
+                bucket.b += pixels[index + 2] * weight;
+            }
+
+            Object.keys(buckets).forEach(function (key) {
+                if (!best || buckets[key].weight > best.weight) {
+                    best = buckets[key];
+                }
+            });
+
+            if (!best || best.sum <= 0 || best.weight < 8) {
+                return "";
+            }
+
+            return rgbToHex(
+                best.r / best.sum,
+                best.g / best.sum,
+                best.b / best.sum
+            );
+        }
+
         /* بنطلع لون واضح من الصورة، ونظبطه يبان عليه النص */
         function vividAccent(hex) {
             const hsl = rgbToHsl(hex);
