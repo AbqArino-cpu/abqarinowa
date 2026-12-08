@@ -1,18 +1,18 @@
 name: تحديث بيانات القناة
 
 on:
-  schedule:
-    # كل 15 دقيقة (توقيت UTC)
-    - cron: "*/5 * * * *"
   workflow_dispatch:
   push:
-    # أي تعديل في السكربت أو ملف الـ workflow بيشغّله مرة للتجربة
     paths:
       - "scripts/update_channel.py"
       - ".github/workflows/update-channel.yml"
+  schedule:
+    # احتياطي فقط: الشبكة دي بتشتغل حلقة مستمرة، والجدولة مش مضمونة
+    - cron: "*/30 * * * *"
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: update-channel
@@ -21,21 +21,44 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
-      - name: قراءة فيد يوتيوب وتحديث البيانات
-        run: python3 scripts/update_channel.py
-
-      - name: حفظ التغييرات
+      - name: حلقة التحديث كل ٥ دقايق
         run: |
-          if git diff --quiet -- data/channel.json; then
-            echo "مفيش تغيير، مفيش حاجة تتحفظ."
-            exit 0
-          fi
+          set -u
           git config user.name "abqarino-site-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/channel.json
-          git commit -m "تحديث بيانات القناة تلقائيًا"
-          git push
+
+          END=$((SECONDS + 20400))
+
+          while [ "$SECONDS" -lt "$END" ]; do
+            python3 scripts/update_channel.py || echo "script failed, will retry"
+
+            if ! git diff --quiet -- data/channel.json; then
+              git add data/channel.json
+              git commit -q -m "تحديث بيانات القناة تلقائيًا" || true
+              git pull -q --rebase --autostash origin main || true
+              git push -q origin main || (sleep 20 && git pull -q --rebase --autostash origin main && git push -q origin main) || echo "push failed"
+            fi
+
+            sleep 300
+          done
+
+      - name: تشغيل الدورة الجاية
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/update-channel.yml/dispatches" \
+            -d '{"ref":"main"}'
+          echo "dispatched next cycle"
