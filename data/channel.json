@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-10T22:52:10+00:00",
+ "updated": "2026-12-10T22:57:12+00:00",
  "channel": {
   "id": "UCiBtQO7lmTP-RcJ3hW_Iocw",
   "handle": "@abdo_alnajjar11",
   "url": "https://youtube.com/@abdo_alnajjar11",
   "subscribers": 802,
   "views": 225512,
-  "videoCount": 248
+  "videoCount": 246
  },
  "videos": [
   {
@@ -70,12 +70,6 @@
    "views": 16
   },
   {
-   "id": "PZQuKpZjlyI",
-   "title": "شرح تطبيق Minapronet vpn وطريقة استخدامه ⭐ ⭐🤯",
-   "published": "2026-10-29T04:32:36+00:00",
-   "views": 1297
-  },
-  {
    "id": "8TFI58XqCls",
    "title": "جرّب أقوى موديلات الذكاء الاصطناعي من غير تسجيل ولا اشتراك ولا إيميل | Duck.ai",
    "published": "2026-10-23T13:06:24+00:00",
@@ -101,7 +95,15 @@
   },
   {
    "id": "wwjqcqUU-VU",
-   "title": "ما هو ChatGPT وكيف تستخدمه؟ شرح كامل للمبتدئين خطوة بخطوة"
+   "title": "ما هو ChatGPT وكيف تستخدمه؟ شرح كامل للمبتدئين خطوة بخطوة",
+   "published": "2026-10-11T15:41:15+00:00",
+   "views": 95
+  },
+  {
+   "id": "PZQuKpZjlyI",
+   "title": "شرح تطبيق Minapronet vpn وطريقة استخدامه ⭐ ⭐🤯",
+   "published": "2026-10-29T04:32:36+00:00",
+   "views": 1297
   },
   {
    "id": "HVabC1UmTfE",
